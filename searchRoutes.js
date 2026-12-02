@@ -1,35 +1,22 @@
-
-const express = require("express");
+const express = require('express');
 const router = express.Router();
-const { connectToDatabase } = require("./db");
+const connectToDatabase = require('../db');
 
-// Search gifts by category
-router.get("/api/search", async (req, res) => {
-    try {
-        const db = await connectToDatabase();
+router.get('/', async (req, res, next) => {
+  try {
+    const db = await connectToDatabase();
+    const collection = db.collection('gifts');
+    const query = {};
 
-        const category = req.query.category;
-
-        let filter = {};
-
-        if (category) {
-            filter.category = {
-                $regex: category,
-                $options: "i"
-            };
-        }
-
-        const items = await db.collection("items")
-            .find(filter)
-            .toArray();
-
-        res.status(200).json(items);
-
-    } catch (error) {
-        res.status(500).json({
-            error: error.message
-        });
+    if (req.query.category && req.query.category.trim() !== '') {
+      query.category = req.query.category;
     }
+
+    const gifts = await collection.find(query).toArray();
+    res.json(gifts);
+  } catch (e) {
+    next(e);
+  }
 });
 
 module.exports = router;
