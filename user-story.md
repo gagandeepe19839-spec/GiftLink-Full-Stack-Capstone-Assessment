@@ -1,53 +1,89 @@
-# GiftLink User Story Template
 
-## Project: GiftLink
+# User Story: GiftLink
 
-GiftLink is a platform that connects people who want to give away household items they no longer need with people who want to reuse, recycle, or obtain free items.
-
----
-
-## User Story
-
-**As a** GiftLink user,  
-**I need** to create, browse, search, and manage free item listings,  
-**So that** I can give away unwanted household items or find useful items without purchasing them.
-
----
+## Title
+Register and Share Household Items
 
 ## User Story Template
 
-**As a** [type of user],  
-**I need** [functionality or feature],  
-**So that** [benefit or purpose].
+**As a:** Gift giver or recipient
 
----
+**I need:** A platform to list, browse, and search household items available for free.
+
+**So that:** I can donate unused household items and help others reuse items instead of purchasing new ones.
+
+## Details and Assumptions
+
+- Users can register and log in to GiftLink.
+- Users can list household items they want to give away.
+- Users can browse available items.
+- Users can search items by category.
+- Users can view individual item details.
+- Users need an account to access personalized features.
+- Items are available free of cost.
 
 ## Acceptance Criteria
 
-- [ ] Users can register for a new account.
-- [ ] Users can securely log in and log out.
-- [ ] Users can view available gift items.
-- [ ] Users can search items by name or category.
-- [ ] Users can view detailed information about an item.
-- [ ] Users can create and publish item listings.
-- [ ] Users can edit their profile information.
-- [ ] Users can add comments or reviews.
-- [ ] Users can securely access protected features.
-- [ ] The application provides appropriate validation and error messages.
+### Scenario 1: User Registration
 
----
+**Given** a visitor is on the GiftLink registration page,
 
-## Additional Information
+**When** the visitor enters valid registration details and submits the form,
 
-**Project Name:** GiftLink
+**Then** the system creates a new user account successfully.
 
-**Technology Stack:**
-- Frontend: React.js
-- Backend: Node.js and Express.js
-- Database: MongoDB
-- Authentication: JSON Web Token (JWT)
-- API: REST API
-- Containerization: Docker
-- Version Control: Git and GitHub
+### Scenario 2: User Login
 
-**Purpose:** Promote reuse, recycling, sustainability, and community sharing by connecting people giving away items with people who need them.
+**Given** a registered user is on the login page,
+
+**When** the user enters valid email and password,
+
+**Then** the system authenticates the user and provides an access token.
+
+### Scenario 3: Browse Available Gifts
+
+**Given** a user opens the GiftLink home page,
+
+**When** the user requests to view available gifts,
+
+**Then** the system displays the list of available household items.
+
+### Scenario 4: Search Gifts by Category
+
+**Given** a user is viewing available gifts,
+
+**When** the user selects or searches for a category,
+
+**Then** the system displays items matching that category.
+
+### Scenario 5: View Item Details
+
+**Given** a user is viewing the list of available gifts,
+
+**When** the user selects an individual item,
+
+**Then** the system displays that item's details.
+
+### Scenario 6: Update User Information
+
+**Given** a registered user is logged in,
+
+**When** the user submits updated profile information,
+
+**Then** the system saves the updated information.
+
+### Scenario 7: List a Household Item
+
+**Given** a registered user is logged in,
+
+**When** the user submits valid household item details,
+
+**Then** the system adds the item to the available gifts collection.
+
+### Scenario 8: Handle Invalid Login
+
+**Given** a user is on the login page,
+
+**When** the user enters incorrect login credentials,
+
+**Then** the system displays an appropriate error message.
